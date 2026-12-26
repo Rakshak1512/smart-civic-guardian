@@ -50,11 +50,13 @@ def manage_complaints():
 
 
 @admin_bp.route("/admin/complaints/<int:complaint_id>")
-@role_required("authority")
+@role_required("authority", "admin")
 def complaint_detail(complaint_id):
     complaint = issue_model.get_complaint_by_id(complaint_id)
     if not complaint:
         flash("Complaint not found.", "error")
+        if session.get("role") == "admin":
+            return redirect(url_for("admin.admin_panel"))
         return redirect(url_for("admin.manage_complaints"))
 
     authorities = user_model.get_all_authorities()
