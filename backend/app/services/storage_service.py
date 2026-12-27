@@ -111,4 +111,8 @@ def get_image_url(photo_path, expires_in=DEFAULT_SIGNED_URL_EXPIRY):
                 current_app.logger.warning(f"Error generating signed URL for {photo_path}: {e}")
 
     # Fallback to local static uploads
+    if current_app:
+        resolved_dir = current_app.config.get("UPLOAD_FOLDER_RESOLVED", "")
+        if resolved_dir and os.path.exists(os.path.join(resolved_dir, str(photo_path))):
+            return f"/static/uploads/resolved_photos/{photo_path}"
     return f"/static/uploads/issue_photos/{photo_path}"

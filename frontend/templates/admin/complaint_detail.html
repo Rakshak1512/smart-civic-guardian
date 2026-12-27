@@ -21,7 +21,7 @@
         <div class="detail-photo-block">
             <h3>Original Photo</h3>
             {% if complaint.photo_path %}
-            <img src="{{ url_for('static', filename=complaint.photo_path) }}" class="detail-photo" alt="Issue photo">
+            <img src="{{ get_image_url(complaint.photo_path) }}" class="detail-photo" alt="Issue photo">
             {% else %}
             <div class="empty-state small">No photo uploaded</div>
             {% endif %}
@@ -96,7 +96,7 @@
     {% if complaint.resolved_photo_path %}
     <div class="detail-photo-block">
         <h3>Resolved Photo (Proof)</h3>
-        <img src="{{ url_for('static', filename=complaint.resolved_photo_path) }}" class="detail-photo" alt="Resolved photo">
+        <img src="{{ get_image_url(complaint.resolved_photo_path) }}" class="detail-photo" alt="Resolved photo">
     </div>
     {% endif %}
 </div>

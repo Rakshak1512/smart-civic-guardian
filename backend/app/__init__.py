@@ -155,7 +155,7 @@ def create_app():
     def get_signed_image(photo_path):
         """Direct signed image redirection endpoint."""
         url = get_image_url(photo_path)
-        if url and (url.startswith("http://") or url.startswith("https://")):
+        if url and (url.startswith("http://") or url.startswith("https://") or url.startswith("/")):
             return redirect(url)
         return jsonify({"error": "Image not found"}), 404
 

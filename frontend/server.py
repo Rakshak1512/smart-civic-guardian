@@ -197,6 +197,11 @@ def serve_backend_uploads(filename):
     return redirect(f"{BACKEND_URL}/static/uploads/{filename}")
 
 
+@app.route("/image/<path:photo_path>")
+def get_signed_image(photo_path):
+    return forward_request_to_backend(f"image/{photo_path}")
+
+
 # ---------------------------------------------------------------------------
 # Blueprints: Matching all application endpoints
 # ---------------------------------------------------------------------------
